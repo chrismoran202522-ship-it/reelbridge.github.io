@@ -8,527 +8,796 @@
     <script src="https://www.paypal.com/sdk/js?client-id=AdJIUkTjZ2NfPN69w87QZU8Ylw9R1_ByaRnZLn5JavjKx3NREjoH8srOYFv0ZvoFqZO2RcE_FEaugLEt&currency=USD&intent=capture"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        
         :root {
-            --primary: #2c3e50; --accent: #3498db; --success: #27ae60;
-            --warning: #f39c12; --danger: #e74c3c; --bg: #f0f4f8; --card: #fff;
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --purple: #9b59b6;
+            --bg: #f0f4f8;
+            --card: #ffffff;
         }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--primary); line-height: 1.5; font-size: 16px; }
-        .mobile-header { position: fixed; top: 0; left: 0; right: 0; background: var(--primary); color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .logo { font-size: 20px; font-weight: 700; }
-        .header-login { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .header-login input { padding: 8px 12px; border: none; border-radius: 6px; font-size: 14px; width: 110px; }
-        .header-login button { padding: 8px 14px; background: var(--accent); color: white; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; }
-        .create-account-btn { background: var(--success) !important; font-weight: 600; }
-        .hero { margin-top: 60px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: white; padding: 40px 20px; text-align: center; }
-        .hero h1 { font-size: 28px; margin-bottom: 12px; }
-        .hero p { font-size: 16px; opacity: 0.9; margin-bottom: 20px; }
-        .cta-btn { display: inline-block; background: var(--success); color: white; padding: 16px 32px; border-radius: 30px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; max-width: 300px; width: 100%; }
-        .section { padding: 32px 16px; background: var(--card); margin-bottom: 16px; }
-        .section-title { font-size: 24px; margin-bottom: 20px; border-left: 4px solid var(--accent); padding-left: 12px; }
-        .package-card { background: var(--card); border: 2px solid #e0e0e0; border-radius: 16px; padding: 20px; margin-bottom: 16px; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        .package-card.featured { border-color: var(--accent); background: linear-gradient(135deg, #fff 0%, #f0f7ff 100%); }
-        .package-badge { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 4px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-        .package-name { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-        .package-price { font-size: 36px; font-weight: 700; margin-bottom: 4px; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--primary);
+            line-height: 1.5;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .mobile-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+        
+        .header-login {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .header-login input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 120px;
+        }
+        
+        .header-login button {
+            padding: 8px 16px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .header-login button:hover { opacity: 0.9; }
+        
+        .create-account-btn {
+            background: var(--success) !important;
+        }
+        
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 48px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 { font-size: 32px; margin-bottom: 12px; font-weight: 700; }
+        .hero p { font-size: 17px; opacity: 0.95; margin-bottom: 24px; max-width: 500px; margin-left: auto; margin-right: auto; }
+        
+        .cta-btn {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(39, 174, 96, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(39, 174, 96, 0.5);
+        }
+        
+        .section {
+            padding: 36px 16px;
+            background: var(--card);
+            margin-bottom: 16px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 24px;
+            color: var(--primary);
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+            font-weight: 700;
+        }
+        
+        .package-card {
+            background: var(--card);
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .package-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 6px 16px rgba(52, 152, 219, 0.15);
+        }
+        
+        .package-card.featured {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, #fff 0%, #f0f7ff 100%);
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 5px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .package-name { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+        .package-price { font-size: 36px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
         .package-price span { font-size: 16px; font-weight: 400; color: #666; }
-        .features-list { list-style: none; margin: 16px 0; }
-        .features-list li { padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
-        .features-list li:before { content: "✓ "; color: var(--success); font-weight: 700; }
-        .select-btn { width: 100%; padding: 16px; background: var(--accent); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 16px; }
-        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1001; justify-content: center; align-items: flex-end; }
+        
+        .features-list { list-style: none; margin: 18px 0; }
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #333;
+        }
+        .features-list li:before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .select-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+        }
+        
+        .select-btn:hover { background: #2980b9; }
+        
+        .select-btn.success { background: var(--success); }
+        .select-btn.success:hover { background: #219a52; }
+        
+        .feature-grid {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        
+        .feature-card h4 {
+            font-size: 17px;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+        
+        .feature-card p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0 28px;
+        }
+        
+        @media (min-width: 600px) {
+            .platform-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        
+        .platform-btn {
+            padding: 14px 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 13px;
+            background: white;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .platform-btn:hover { border-color: var(--accent); }
+        
+        .platform-btn.connected {
+            border-color: var(--success);
+            background: #f0fff4;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 1001;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        
         .modal.active { display: flex; }
-        .modal-content { background: white; width: 100%; max-height: 90vh; border-radius: 20px 20px 0 0; padding: 24px; overflow-y: auto; }
-        .hidden { display: none !important; }
-        .stat-card { background: #f8f9fa; padding: 16px; border-radius: 12px; text-align: center; }
-        .stat-value { font-size: 28px; font-weight: 700; color: var(--accent); }
-        .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
-        .platform-btn { padding: 12px 8px; border: 2px solid #e0e0e0; border-radius: 12px; text-align: center; cursor: pointer; font-size: 12px; background: white; }
-        .platform-btn.connected { border-color: var(--success); background: #f0fff4; }
+        
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            border-radius: 20px 20px 0 0;
+            padding: 28px 24px;
+            overflow-y: auto;
+            margin: 0 auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 { font-size: 20px; color: var(--primary); }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            line-height: 1;
+        }
+        
         .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
-        .form-group input, .form-group select { width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; }
-        #card-element { padding: 14px; border: 2px solid #e0e0e0; border-radius: 10px; background: white; }
-        .payment-tabs { display: flex; gap: 12px; margin-bottom: 20px; }
-        .payment-tab { flex: 1; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; text-align: center; cursor: pointer; font-weight: 600; }
-        .payment-tab.active { border-color: var(--accent); background: #f0f7ff; }
-        .pay-btn { width: 100%; padding: 18px; background: var(--success); color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; margin-top: 12px; }
-        .pay-btn:disabled { background: #ccc; cursor: not-allowed; }
-        .admin-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
-        .admin-table th, .admin-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #eee; }
-        .admin-table th { background: #f8f9fa; }
-        .toggle-on { color: var(--success); font-weight: 700; }
-        .toggle-off { color: var(--danger); }
-        .btn-sm { padding: 6px 10px; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; margin-right: 4px; }
-        .btn-edit { background: var(--accent); color: white; }
-        .btn-del { background: var(--danger); color: white; }
-        .btn-toggle { background: var(--warning); color: white; }
-        .msg { padding: 12px; border-radius: 8px; margin: 10px 0; display: none; }
-        .msg.ok { display: block; background: #d4edda; color: #155724; }
-        .msg.err { display: block; background: #f8d7da; color: #721c24; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .pay-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        
+        .pay-btn:hover { background: #219a52; }
+        
+        .dashboard-header {
+            background: var(--primary);
+            color: white;
+            padding: 24px 20px;
+            margin: -36px -16px 24px -16px;
+            border-radius: 0;
+        }
+        
+        .dashboard-header h2 { font-size: 24px; margin-bottom: 4px; }
+        .dashboard-header p { opacity: 0.9; font-size: 14px; }
+        
+        .hidden { display: none !important; }
+        
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 500;
+        }
+        
+        footer a:hover { text-decoration: underline; }
+        
+        .message {
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+        
+        .message.success { background: #d4edda; color: #155724; }
+        .message.error { background: #f8d7da; color: #721c24; }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        @media (max-width: 480px) {
+            .header-login input { width: 90px; font-size: 13px; }
+            .header-login button { padding: 8px 10px; font-size: 13px; }
+            .hero h1 { font-size: 26px; }
+            .package-price { font-size: 30px; }
+        }
     </style>
 </head>
 <body>
-<header class="mobile-header">
-    <div class="logo">REEL BRIDGE</div>
-    <div class="header-login" id="headerLogin">
-        <input type="email" id="loginEmail" placeholder="Email">
-        <input type="password" id="loginPassword" placeholder="Password">
-        <button onclick="login()">Login</button>
-        <button onclick="openRegister()" class="create-account-btn">Create Account</button>
-    </div>
-    <div class="header-login hidden" id="headerUser">
-        <span id="userName"></span>
-        <button onclick="logout()" style="background: var(--danger);">Logout</button>
-    </div>
-</header>
 
-<div id="mainContent">
-    <section class="hero">
-        <h1>Automated Social Media</h1>
-        <p>AI-powered management for your business &amp; creators</p>
-        <button class="cta-btn" onclick="openRegister()">Create Free Account</button>
-    </section>
-    <section class="section" id="packages">
-        <h2 class="section-title">Choose Your Plan</h2>
-        <div class="package-card">
-            <div class="package-name">Starter</div>
-            <div class="package-price">$254<span>/mo</span></div>
-            <ul class="features-list"><li>3 Social Platforms</li><li>30 Posts/Month</li><li>AI Content Generation</li><li>Basic Analytics</li></ul>
-            <button class="select-btn" onclick="openPayment('starter', 254)">Get Started</button>
+    <!-- HEADER -->
+    <header class="mobile-header">
+        <div class="logo">REEL BRIDGE</div>
+        <div class="header-login" id="headerLogin">
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Password">
+            <button onclick="login()">Login</button>
         </div>
-        <div class="package-card featured">
-            <div class="package-badge">MOST POPULAR</div>
-            <div class="package-name">Growth</div>
-            <div class="package-price">$509<span>/mo</span></div>
-            <ul class="features-list"><li>6 Social Platforms</li><li>75 Posts/Month</li><li>AI Video Generation</li><li>Auto-Engagement</li><li>Priority Support</li></ul>
-            <button class="select-btn" onclick="openPayment('growth', 509)">Get Started</button>
+        <div class="header-login hidden" id="headerUser">
+            <span id="userName" style="font-size:14px; margin-right:8px;"></span>
+            <button onclick="logout()" style="background: var(--danger);">Logout</button>
         </div>
-        <div class="package-card">
-            <div class="package-name">Professional</div>
-            <div class="package-price">$849<span>/mo</span></div>
-            <ul class="features-list"><li>10 Platforms</li><li>Unlimited Posts</li><li>AI Video &amp; Image Gen</li><li>Dedicated Account Manager</li></ul>
-            <button class="select-btn" onclick="openPayment('professional', 849)">Get Started</button>
-        </div>
-    </section>
-</div>
+    </header>
 
-<div id="customerDashboard" class="hidden" style="margin-top: 60px;">
-    <div class="section">
-        <h2>My Dashboard</h2>
-        <p id="dashboardEmail"></p>
-        <p style="color:#666; margin-bottom:12px;">Plan: <strong id="dashboardPackage">free</strong></p>
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
-            <div class="stat-card"><div class="stat-value" id="statRemaining">0</div><div>Posts Remaining</div></div>
-            <div class="stat-card"><div class="stat-value" id="statUsed">0</div><div>Posts Used</div></div>
-        </div>
-        <h3 style="margin: 24px 0 12px;">Connect Social Accounts</h3>
-        <div class="platform-grid" id="platformGrid"></div>
-        <h3 style="margin: 24px 0 12px;">Create New Post</h3>
-        <div class="package-card">
-            <textarea id="postContent" rows="4" style="width:100%; padding:14px; border:2px solid #e0e0e0; border-radius:10px;" placeholder="What's on your mind?"></textarea>
-            <button class="select-btn" onclick="schedulePost()" style="margin-top:12px;">Schedule Post</button>
-        </div>
-    </div>
-</div>
+    <!-- MAIN LANDING (not logged in) -->
+    <div id="mainContent">
+        <section class="hero">
+            <h1>Automated Social Media</h1>
+            <p>AI-powered management for small businesses & creators. Schedule posts, generate content, and grow on autopilot.</p>
+            <a href="#packages" class="cta-btn">View Packages</a>
+        </section>
 
-<div id="adminDashboard" class="hidden" style="margin-top: 60px;">
-    <div class="section">
-        <h2>Admin Dashboard</h2>
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px;">
-            <div class="stat-card"><div class="stat-value" id="adminTotalUsers">0</div><div>Total Users</div></div>
-            <div class="stat-card"><div class="stat-value" id="adminWeek">0</div><div>New This Week</div></div>
-        </div>
+        <section class="section" id="packages">
+            <h2 class="section-title">Choose Your Plan</h2>
 
-        <h3>Social Platforms</h3>
-        <p style="font-size:13px; color:#666; margin-bottom:12px;">Enable/disable platforms shown to customers. Add OAuth client IDs to link apps.</p>
-        <div id="adminPlatformMsg" class="msg"></div>
-        <table class="admin-table" id="adminPlatformTable">
-            <thead><tr><th>Platform</th><th>Status</th><th>OAuth</th><th>Actions</th></tr></thead>
-            <tbody id="adminPlatformBody"></tbody>
-        </table>
-
-        <h3 style="margin-top:28px;">Add / Edit Platform</h3>
-        <div class="package-card">
-            <input type="hidden" id="platId">
-            <div class="form-group"><label>Key (e.g. twitter)</label><input id="platKey" placeholder="twitter"></div>
-            <div class="form-group"><label>Display name</label><input id="platName" placeholder="Twitter / X"></div>
-            <div class="form-group"><label>Icon (emoji)</label><input id="platIcon" placeholder="🐦"></div>
-            <div class="form-group"><label>Client ID (OAuth)</label><input id="platClientId" placeholder="optional"></div>
-            <div class="form-group"><label>Client Secret (OAuth)</label><input id="platClientSecret" type="password" placeholder="leave blank to keep existing"></div>
-            <div class="form-group"><label>Callback URL</label><input id="platCallback" placeholder="https://reelbridge-github-io.onrender.com/api/oauth/..."></div>
-            <div class="form-group"><label>Enabled</label>
-                <select id="platEnabled"><option value="true">Yes</option><option value="false">No</option></select>
+            <div class="package-card">
+                <div class="package-name">Starter</div>
+                <div class="package-price">$254<span>/mo</span></div>
+                <ul class="features-list">
+                    <li>3 Social Platforms</li>
+                    <li>30 Posts / Month</li>
+                    <li>AI Content Generation</li>
+                    <li>Basic Analytics</li>
+                </ul>
+                <button class="select-btn" onclick="openPayment('starter', 254)">Get Started</button>
             </div>
-            <button class="select-btn" onclick="savePlatform()">Save Platform</button>
-            <button class="select-btn" onclick="clearPlatformForm()" style="background:#95a5a6; margin-top:8px;">Clear Form</button>
-        </div>
 
-        <h3 style="margin-top:28px;">Users</h3>
-        <table class="admin-table">
-            <thead><tr><th>Email</th><th>Role</th><th>Package</th><th>Posts left</th></tr></thead>
-            <tbody id="adminUsersBody"></tbody>
-        </table>
+            <div class="package-card featured">
+                <div class="package-badge">MOST POPULAR</div>
+                <div class="package-name">Growth</div>
+                <div class="package-price">$509<span>/mo</span></div>
+                <ul class="features-list">
+                    <li>6 Social Platforms</li>
+                    <li>75 Posts / Month</li>
+                    <li>AI Video Generation</li>
+                    <li>Auto-Engagement</li>
+                    <li>Priority Support</li>
+                </ul>
+                <button class="select-btn" onclick="openPayment('growth', 509)">Get Started</button>
+            </div>
+
+            <div class="package-card">
+                <div class="package-name">Professional</div>
+                <div class="package-price">$849<span>/mo</span></div>
+                <ul class="features-list">
+                    <li>10+ Platforms</li>
+                    <li>Unlimited Posts</li>
+                    <li>AI Video & Image Generation</li>
+                    <li>Dedicated Account Manager</li>
+                </ul>
+                <button class="select-btn" onclick="openPayment('professional', 849)">Get Started</button>
+            </div>
+
+            <div class="package-card" style="border-color: var(--success); background: linear-gradient(135deg, #fff 0%, #f0fff4 100%);">
+                <div class="package-name">Custom Package</div>
+                <div class="package-price">$99<span> base</span></div>
+                <p style="color:#666; font-size:14px; margin:12px 0;">Build exactly what you need with add-ons.</p>
+                <button class="select-btn success" onclick="openPayment('custom', 99)">Build My Package</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🤖 AI Content Generation</h4>
+                    <p>Auto-create posts, captions, and hashtags tailored to your brand.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📅 Smart Scheduling</h4>
+                    <p>Post at optimal times automatically across all your platforms.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Real-time Analytics</h4>
+                    <p>Track engagement, reach, and growth in one dashboard.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔗 Multi-Platform</h4>
+                    <p>Connect X/Twitter, Instagram, TikTok, Facebook, LinkedIn & more.</p>
+                </div>
+            </div>
+        </section>
     </div>
-</div>
 
-<!-- REGISTER MODAL -->
-<div id="registerModal" class="modal">
-    <div class="modal-content">
-        <h3>Create Account</h3>
-        <p style="color:#666; margin-bottom:16px;">Free plan includes 5 posts / month. Upgrade anytime.</p>
-        <div id="registerMsg" class="msg"></div>
-        <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email"></div>
-        <div class="form-group"><label>Password (min 8 characters)</label><input type="password" id="regPassword" placeholder="••••••••" autocomplete="new-password"></div>
-        <div class="form-group"><label>Confirm password</label><input type="password" id="regPassword2" placeholder="••••••••" autocomplete="new-password"></div>
-        <button class="pay-btn" id="regBtn" onclick="register()">Create Account</button>
-        <button onclick="closeRegister()" style="margin-top:12px; width:100%; padding:12px; border:2px solid #e0e0e0; background:white; border-radius:10px; cursor:pointer;">Close</button>
-    </div>
-</div>
+    <!-- CUSTOMER DASHBOARD -->
+    <div id="customerDashboard" class="hidden" style="margin-top: 60px;">
+        <div class="section">
+            <div class="dashboard-header">
+                <h2>My Dashboard</h2>
+                <p id="dashboardEmail"></p>
+            </div>
 
-<!-- PAYMENT MODAL -->
-<div id="paymentModal" class="modal">
-    <div class="modal-content">
-        <h3 id="modalTitle">Complete Payment</h3>
-        <p style="margin-bottom:16px; color:#666;"><span id="selectedPackageLabel"></span> — $<span id="selectedPriceLabel">0</span>/mo</p>
-        <div class="form-group"><label>Email (login)</label><input type="email" id="newAccountEmail" placeholder="you@example.com"></div>
-        <div class="form-group"><label>Password (min 8 chars)</label><input type="password" id="newAccountPassword" placeholder="••••••••"></div>
-        <div class="payment-tabs">
-            <div class="payment-tab active" id="tabStripe" onclick="switchPaymentMethod('stripe')">💳 Card</div>
-            <div class="payment-tab" id="tabPaypal" onclick="switchPaymentMethod('paypal')">🅿️ PayPal</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statRemaining">—</div>
+                    <div class="stat-label">Posts Remaining</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statUsed">—</div>
+                    <div class="stat-label">Posts Used</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statPackage">—</div>
+                    <div class="stat-label">Package</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statConnected">0</div>
+                    <div class="stat-label">Accounts Connected</div>
+                </div>
+            </div>
+
+            <h3 style="margin: 8px 0 12px; font-size: 18px;">Connect Social Accounts</h3>
+            <div class="platform-grid" id="platformGrid">
+                <button class="platform-btn" id="btn-twitter" onclick="connectPlatform('twitter')">🐦 X / Twitter</button>
+                <button class="platform-btn" onclick="connectPlatform('instagram')">📸 Instagram</button>
+                <button class="platform-btn" onclick="connectPlatform('tiktok')">🎵 TikTok</button>
+                <button class="platform-btn" onclick="connectPlatform('facebook')">👥 Facebook</button>
+                <button class="platform-btn" onclick="connectPlatform('linkedin')">💼 LinkedIn</button>
+                <button class="platform-btn" onclick="connectPlatform('youtube')">📺 YouTube</button>
+            </div>
+
+            <h3 style="margin: 8px 0 12px; font-size: 18px;">Create New Post</h3>
+            <div class="package-card">
+                <textarea id="postContent" placeholder="What's on your mind? Write your post here..."></textarea>
+                <div style="text-align: right; font-size: 12px; color: #888; margin-top: 4px;">
+                    <span id="charCount">0</span> characters
+                </div>
+                <button class="select-btn" style="margin-top: 12px;" onclick="schedulePost()">Schedule Post</button>
+            </div>
         </div>
-        <div id="stripeForm">
-            <div class="form-group"><label>Card Details</label><div id="card-element"></div><div id="card-errors" style="color:var(--danger); font-size:13px; margin-top:6px;"></div></div>
-            <button class="pay-btn" id="stripePayBtn" onclick="processStripePayment()">Pay $<span id="stripePayAmount">0</span></button>
-        </div>
-        <div id="paypalForm" style="display:none;"><div id="paypal-button-container"></div></div>
-        <div id="paymentResult" style="display:none; padding:15px; margin:12px 0; border-radius:8px; text-align:center;"></div>
-        <button onclick="closePayment()" style="margin-top:16px; width:100%; padding:12px; border:2px solid #e0e0e0; background:white; border-radius:10px; cursor:pointer;">Close</button>
     </div>
-</div>
 
-<script>
-const API_URL = "https://reelbridge-github-io.onrender.com";
-let currentPackage = '', currentPrice = 0, stripe = null, cardElement = null, stripeReady = false;
+    <!-- ADMIN DASHBOARD (basic) -->
+    <div id="adminDashboard" class="hidden" style="margin-top: 60px;">
+        <div class="section">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <p>Manage users, packages, and support</p>
+            </div>
+            <p style="color:#666;">Admin tools load when connected to the live backend.</p>
+        </div>
+    </div>
 
-function authHeaders() {
-    const t = localStorage.getItem('token');
-    return t ? { 'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json' };
-}
+    <!-- PAYMENT MODAL -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Complete Payment</h3>
+                <button class="close-modal" onclick="closePayment()">&times;</button>
+            </div>
+            <div id="paymentResult" class="message" style="display:none;"></div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="newAccountEmail" placeholder="you@business.com">
+            </div>
+            <div class="form-group">
+                <label>Password (min 8 characters)</label>
+                <input type="password" id="newAccountPassword" placeholder="Create a password">
+            </div>
+            
+            <p style="font-size:14px; color:#666; margin: 16px 0 12px;">Pay with PayPal or Card</p>
+            <div id="paypal-button-container" style="min-height: 45px;"></div>
+            
+            <button class="pay-btn" onclick="closePayment()" style="background:#ccc; margin-top:20px;">Cancel</button>
+        </div>
+    </div>
 
-async function login() {
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value.trim();
-    if (!email || !password) return alert('Email and password required');
-    try {
-        const res = await fetch(API_URL + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
-        const data = await res.json();
-        if (data.token) { localStorage.setItem('token', data.token); window.location.reload(); }
-        else alert(data.error || 'Login failed');
-    } catch (e) { alert('Login error: ' + e.message); }
-}
+    <script>
+        // ========== CONFIG ==========
+        // After you deploy the backend on Render, change this to your real API URL:
+        const API_URL = "https://reelbridge-api.onrender.com";
 
-function logout() { localStorage.removeItem('token'); window.location.reload(); }
+        let currentPackage = "";
+        let currentPrice = 0;
 
-function openRegister() {
-    document.getElementById('registerMsg').className = 'msg';
-    document.getElementById('registerModal').classList.add('active');
-}
-function closeRegister() { document.getElementById('registerModal').classList.remove('active'); }
-
-async function register() {
-    const email = document.getElementById('regEmail').value.trim();
-    const password = document.getElementById('regPassword').value;
-    const password2 = document.getElementById('regPassword2').value;
-    const msg = document.getElementById('registerMsg');
-    const btn = document.getElementById('regBtn');
-    if (!email || !email.includes('@')) { msg.className = 'msg err'; msg.textContent = 'Enter a valid email'; return; }
-    if (!password || password.length < 8) { msg.className = 'msg err'; msg.textContent = 'Password must be at least 8 characters'; return; }
-    if (password !== password2) { msg.className = 'msg err'; msg.textContent = 'Passwords do not match'; return; }
-    btn.disabled = true; btn.textContent = 'Creating...';
-    try {
-        const res = await fetch(API_URL + '/api/register', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Registration failed');
-        localStorage.setItem('token', data.token);
-        msg.className = 'msg ok'; msg.textContent = 'Account created! Loading dashboard...';
-        setTimeout(() => window.location.reload(), 800);
-    } catch (e) {
-        msg.className = 'msg err'; msg.textContent = e.message;
-        btn.disabled = false; btn.textContent = 'Create Account';
-    }
-}
-
-async function ensureStripe() {
-    if (stripeReady) return true;
-    try {
-        const res = await fetch(API_URL + '/api/config');
-        const cfg = await res.json();
-        if (!cfg.stripePublishableKey) return false;
-        stripe = Stripe(cfg.stripePublishableKey);
-        const elements = stripe.elements();
-        cardElement = elements.create('card', { style: { base: { fontSize: '16px', color: '#2c3e50' } } });
-        cardElement.on('change', (ev) => { document.getElementById('card-errors').textContent = ev.error ? ev.error.message : ''; });
-        stripeReady = true; return true;
-    } catch (e) { return false; }
-}
-
-async function openPayment(pkg, price) {
-    currentPackage = pkg; currentPrice = price;
-    document.getElementById('selectedPackageLabel').textContent = pkg.charAt(0).toUpperCase() + pkg.slice(1) + ' plan';
-    document.getElementById('selectedPriceLabel').textContent = price;
-    document.getElementById('stripePayAmount').textContent = price;
-    document.getElementById('paymentResult').style.display = 'none';
-    document.getElementById('paymentModal').classList.add('active');
-    switchPaymentMethod('stripe');
-    if (await ensureStripe() && cardElement) {
-        try { cardElement.unmount(); } catch (_) {}
-        setTimeout(() => { try { cardElement.mount('#card-element'); } catch (_) {} }, 50);
-    }
-}
-function closePayment() {
-    document.getElementById('paymentModal').classList.remove('active');
-    if (cardElement) try { cardElement.unmount(); } catch (_) {}
-}
-function switchPaymentMethod(m) {
-    document.getElementById('tabStripe').classList.toggle('active', m === 'stripe');
-    document.getElementById('tabPaypal').classList.toggle('active', m === 'paypal');
-    document.getElementById('stripeForm').style.display = m === 'stripe' ? 'block' : 'none';
-    document.getElementById('paypalForm').style.display = m === 'paypal' ? 'block' : 'none';
-}
-function showPaymentResult(msg, type) {
-    const el = document.getElementById('paymentResult');
-    el.style.display = 'block';
-    el.style.background = type === 'success' ? '#d4edda' : '#f8d7da';
-    el.style.color = type === 'success' ? '#155724' : '#721c24';
-    el.textContent = msg;
-}
-async function processStripePayment() {
-    const email = document.getElementById('newAccountEmail').value.trim();
-    const password = document.getElementById('newAccountPassword').value;
-    const btn = document.getElementById('stripePayBtn');
-    if (!email || !password || password.length < 8) return alert('Valid email and password (min 8) required');
-    if (!stripe || !cardElement) return alert('Stripe not ready — check STRIPE_PUBLISHABLE_KEY on server');
-    btn.disabled = true; btn.textContent = 'Processing...';
-    try {
-        const intentRes = await fetch(API_URL + '/api/create-stripe-intent', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ package: currentPackage, amount: currentPrice, email, password })
-        });
-        const intentData = await intentRes.json();
-        if (!intentRes.ok || !intentData.clientSecret) throw new Error(intentData.error || 'Could not start payment');
-        const result = await stripe.confirmCardPayment(intentData.clientSecret, {
-            payment_method: { card: cardElement, billing_details: { email } }
-        });
-        if (result.error) throw new Error(result.error.message);
-        showPaymentResult('Payment successful! You can log in with that email/password.', 'success');
-        setTimeout(() => { closePayment(); document.getElementById('loginEmail').value = email; }, 2000);
-    } catch (error) {
-        showPaymentResult(error.message, 'error');
-        btn.disabled = false; btn.textContent = 'Pay $' + currentPrice;
-    }
-}
-
-async function loadCustomerDashboard() {
-    try {
-        const res = await fetch(API_URL + '/api/user/profile', { headers: authHeaders() });
-        const data = await res.json();
-        if (data.profile) {
-            document.getElementById('statRemaining').textContent = data.profile.posts_remaining ?? 0;
-            document.getElementById('statUsed').textContent = data.profile.posts_used ?? 0;
-            document.getElementById('dashboardEmail').textContent = data.profile.email || '';
-            document.getElementById('dashboardPackage').textContent = data.profile.package || 'free';
-        }
-        const platRes = await fetch(API_URL + '/api/platforms');
-        const platData = await platRes.json();
-        const grid = document.getElementById('platformGrid');
-        grid.innerHTML = '';
-        const connected = new Set((data.accounts || []).map(a => a.platform));
-        (platData.platforms || []).forEach(p => {
-            const btn = document.createElement('button');
-            btn.className = 'platform-btn' + (connected.has(p.key) ? ' connected' : '');
-            btn.textContent = (p.icon || '') + ' ' + p.name;
-            btn.onclick = () => connectPlatform(p.key);
-            grid.appendChild(btn);
-        });
-    } catch (e) { console.error(e); }
-}
-
-async function connectPlatform(platform) {
-    try {
-        const res = await fetch(API_URL + '/api/oauth/' + encodeURIComponent(platform) + '/url', { headers: authHeaders() });
-        const data = await res.json();
-        if (data.url) {
-            window.location.href = data.url;
-        } else {
-            alert(data.error || 'Could not start OAuth. Configure Client ID/Secret in Admin or Render env vars.');
-        }
-    } catch (e) {
-        alert('Connect failed: ' + e.message);
-    }
-}
-
-async function disconnectPlatform(platform) {
-    if (!confirm('Disconnect ' + platform + '?')) return;
-    try {
-        await fetch(API_URL + '/api/social-accounts/' + encodeURIComponent(platform), {
-            method: 'DELETE', headers: authHeaders()
-        });
-        loadCustomerDashboard();
-    } catch (e) { alert(e.message); }
-}
-
-async function schedulePost() {
-    const content = document.getElementById('postContent').value;
-    if (!content) return alert('Enter post content');
-    try {
-        const res = await fetch(API_URL + '/api/schedule-post', {
-            method: 'POST', headers: authHeaders(),
-            body: JSON.stringify({ content, platforms: ['twitter'] })
-        });
-        const data = await res.json();
-        if (res.ok) { alert('Post scheduled!'); loadCustomerDashboard(); }
-        else alert(data.error || 'Failed');
-    } catch (e) { alert('Failed to schedule'); }
-}
-
-// ---- ADMIN ----
-async function loadAdminDashboard() {
-    try {
-        const stats = await (await fetch(API_URL + '/api/admin/stats', { headers: authHeaders() })).json();
-        document.getElementById('adminTotalUsers').textContent = stats.users?.total_users ?? 0;
-        document.getElementById('adminWeek').textContent = stats.users?.active_this_week ?? 0;
-        await loadAdminPlatforms();
-        const users = await (await fetch(API_URL + '/api/admin/users', { headers: authHeaders() })).json();
-        const tbody = document.getElementById('adminUsersBody');
-        tbody.innerHTML = '';
-        (users.users || []).forEach(u => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = '<td>' + u.email + '</td><td>' + u.role + '</td><td>' + (u.package || '') + '</td><td>' + (u.posts_remaining ?? '') + '</td>';
-            tbody.appendChild(tr);
-        });
-    } catch (e) { console.error(e); }
-}
-
-async function loadAdminPlatforms() {
-    const res = await fetch(API_URL + '/api/admin/platforms', { headers: authHeaders() });
-    const data = await res.json();
-    const tbody = document.getElementById('adminPlatformBody');
-    tbody.innerHTML = '';
-    (data.platforms || []).forEach(p => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = '<td>' + (p.icon || '') + ' ' + p.name + ' <small>(' + p.key + ')</small></td>' +
-            '<td class="' + (p.enabled ? 'toggle-on' : 'toggle-off') + '">' + (p.enabled ? 'ON' : 'OFF') + '</td>' +
-            '<td>' + (p.client_id ? 'ID set' : '—') + (p.has_secret ? ' · secret set' : '') + '</td>' +
-            '<td>' +
-            '<button class="btn-sm btn-toggle" onclick="togglePlatform(' + p.id + ',' + (!p.enabled) + ')">' + (p.enabled ? 'Disable' : 'Enable') + '</button>' +
-            '<button class="btn-sm btn-edit" onclick=\'editPlatform(' + JSON.stringify(p).replace(/'/g, "&#39;") + ')\'>Edit</button>' +
-            '<button class="btn-sm btn-del" onclick="deletePlatform(' + p.id + ')">Delete</button>' +
-            '</td>';
-        tbody.appendChild(tr);
-    });
-}
-
-function editPlatform(p) {
-    document.getElementById('platId').value = p.id;
-    document.getElementById('platKey').value = p.key;
-    document.getElementById('platKey').disabled = true;
-    document.getElementById('platName').value = p.name || '';
-    document.getElementById('platIcon').value = p.icon || '';
-    document.getElementById('platClientId').value = p.client_id || '';
-    document.getElementById('platClientSecret').value = '';
-    document.getElementById('platCallback').value = p.callback_url || '';
-    document.getElementById('platEnabled').value = p.enabled ? 'true' : 'false';
-    document.getElementById('platName').scrollIntoView({ behavior: 'smooth' });
-}
-function clearPlatformForm() {
-    document.getElementById('platId').value = '';
-    document.getElementById('platKey').value = '';
-    document.getElementById('platKey').disabled = false;
-    document.getElementById('platName').value = '';
-    document.getElementById('platIcon').value = '';
-    document.getElementById('platClientId').value = '';
-    document.getElementById('platClientSecret').value = '';
-    document.getElementById('platCallback').value = '';
-    document.getElementById('platEnabled').value = 'true';
-}
-
-async function savePlatform() {
-    const id = document.getElementById('platId').value;
-    const body = {
-        key: document.getElementById('platKey').value.trim(),
-        name: document.getElementById('platName').value.trim(),
-        icon: document.getElementById('platIcon').value.trim(),
-        client_id: document.getElementById('platClientId').value.trim() || null,
-        client_secret: document.getElementById('platClientSecret').value || null,
-        callback_url: document.getElementById('platCallback').value.trim() || null,
-        enabled: document.getElementById('platEnabled').value === 'true'
-    };
-    const msg = document.getElementById('adminPlatformMsg');
-    try {
-        let res;
-        if (id) {
-            res = await fetch(API_URL + '/api/admin/platforms/' + id, { method: 'PATCH', headers: authHeaders(), body: JSON.stringify(body) });
-        } else {
-            res = await fetch(API_URL + '/api/admin/platforms', { method: 'POST', headers: authHeaders(), body: JSON.stringify(body) });
-        }
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Save failed');
-        msg.className = 'msg ok'; msg.textContent = 'Platform saved';
-        clearPlatformForm();
-        loadAdminPlatforms();
-    } catch (e) { msg.className = 'msg err'; msg.textContent = e.message; }
-}
-
-async function togglePlatform(id, enabled) {
-    await fetch(API_URL + '/api/admin/platforms/' + id, { method: 'PATCH', headers: authHeaders(), body: JSON.stringify({ enabled }) });
-    loadAdminPlatforms();
-}
-async function deletePlatform(id) {
-    if (!confirm('Delete this platform?')) return;
-    await fetch(API_URL + '/api/admin/platforms/' + id, { method: 'DELETE', headers: authHeaders() });
-    loadAdminPlatforms();
-}
-
-
-window.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('connected') === 'true') {
-        alert((params.get('platform') || 'Account') + ' connected successfully!');
-        history.replaceState({}, '', window.location.pathname);
-    } else if (params.get('error')) {
-        alert('Connection failed: ' + params.get('error'));
-        history.replaceState({}, '', window.location.pathname);
-    }
-});
-
-window.addEventListener('load', () => {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-    fetch(API_URL + '/api/user/profile', { headers: authHeaders() })
-        .then(r => r.json())
-        .then(data => {
-            if (!data.profile) return;
-            document.getElementById('headerLogin').classList.add('hidden');
-            document.getElementById('headerUser').classList.remove('hidden');
-            document.getElementById('userName').textContent = data.profile.email;
-            document.getElementById('mainContent').classList.add('hidden');
-            if (data.profile.role === 'admin') {
-                document.getElementById('adminDashboard').classList.remove('hidden');
-                loadAdminDashboard();
-            } else {
-                document.getElementById('customerDashboard').classList.remove('hidden');
-                loadCustomerDashboard();
+        // ========== AUTH ==========
+        async function login() {
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+            if (!email || !password) {
+                alert("Please enter email and password");
+                return;
             }
-        })
-        .catch(() => localStorage.removeItem('token'));
-});
-</script>
-<footer style="background: var(--primary); color: white; text-align: center; padding: 40px 20px; margin-top: 60px; font-size: 14px;">
-    <p>© 2026 Reel Bridge – Saint John, New Brunswick, Canada</p>
-    <p><a href="privacy.html" style="color:#3498db; margin:0 16px;">Privacy Policy</a> | <a href="terms.html" style="color:#3498db; margin:0 16px;">Terms of Service</a></p>
-</footer>
+
+            try {
+                const res = await fetch(`${API_URL}/api/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (data.token) {
+                    localStorage.setItem("token", data.token);
+                    window.location.reload();
+                } else {
+                    alert(data.error || "Login failed");
+                }
+            } catch (e) {
+                alert("Cannot reach server. Make sure the backend is running on Render.\n\n" + e.message);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("token");
+            window.location.reload();
+        }
+
+        // ========== PAYMENT ==========
+        function openPayment(pkg, price) {
+            currentPackage = pkg;
+            currentPrice = price;
+            document.getElementById("modalTitle").textContent = `Pay $${price}/mo — ${pkg.charAt(0).toUpperCase() + pkg.slice(1)} Plan`;
+            document.getElementById("paymentResult").style.display = "none";
+            document.getElementById("paymentModal").classList.add("active");
+            // PayPal buttons will be initialized once backend create-order is live
+            document.getElementById("paypal-button-container").innerHTML =
+                '<p style="text-align:center; color:#666; padding:16px;">Connect your backend (Render) to enable live PayPal checkout.</p>';
+        }
+
+        function closePayment() {
+            document.getElementById("paymentModal").classList.remove("active");
+        }
+
+        // ========== DASHBOARD ==========
+        async function loadCustomerDashboard() {
+            const token = localStorage.getItem("token");
+            if (!token) return;
+
+            try {
+                const res = await fetch(`${API_URL}/api/user/profile`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                if (!res.ok) throw new Error("Profile load failed");
+                const data = await res.json();
+                const p = data.profile;
+
+                document.getElementById("dashboardEmail").textContent = p.email || "";
+                document.getElementById("statRemaining").textContent = p.posts_remaining ?? "—";
+                document.getElementById("statUsed").textContent = p.posts_used ?? "—";
+                document.getElementById("statPackage").textContent = (p.package || "—").toUpperCase();
+                document.getElementById("statConnected").textContent = (data.accounts || []).length;
+
+                (data.accounts || []).forEach(acc => {
+                    const btn = document.getElementById("btn-" + acc.platform);
+                    if (btn) {
+                        btn.classList.add("connected");
+                        btn.textContent = btn.textContent.replace(" ✓", "") + " ✓";
+                    }
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function connectPlatform(platform) {
+            const token = localStorage.getItem("token");
+            if (!token) {
+                alert("Please log in first");
+                return;
+            }
+            if (platform === "twitter") {
+                // Real OAuth flow (backend must be live)
+                fetch(`${API_URL}/api/oauth/twitter/url`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.url) window.open(data.url, "Connect X", "width=600,height=700");
+                    else alert(data.error || "Could not start X connection");
+                })
+                .catch(() => alert("Backend not reachable. Deploy server.js on Render first."));
+            } else {
+                alert(`${platform} connection coming soon. X/Twitter is available now.`);
+            }
+        }
+
+        async function schedulePost() {
+            const content = document.getElementById("postContent").value.trim();
+            if (!content) {
+                alert("Please write something first");
+                return;
+            }
+            const token = localStorage.getItem("token");
+            if (!token) {
+                alert("Please log in first");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/api/schedule-post`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        content,
+                        platforms: ["twitter"],
+                        scheduledTime: new Date(Date.now() + 3600000).toISOString()
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert("Post scheduled successfully!");
+                    document.getElementById("postContent").value = "";
+                    document.getElementById("charCount").textContent = "0";
+                    loadCustomerDashboard();
+                } else {
+                    alert(data.error || "Failed to schedule");
+                }
+            } catch (e) {
+                alert("Backend not reachable. Deploy on Render first.");
+            }
+        }
+
+        // Character counter
+        document.getElementById("postContent")?.addEventListener("input", function () {
+            document.getElementById("charCount").textContent = this.value.length;
+        });
+
+        // ========== PAGE LOAD ==========
+        window.addEventListener("load", () => {
+            const token = localStorage.getItem("token");
+            if (!token) return;
+
+            fetch(`${API_URL}/api/user/profile`, {
+                headers: { Authorization: `Bearer ${token}` }
+            })
+            .then(res => {
+                if (!res.ok) {
+                    localStorage.removeItem("token");
+                    return null;
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (!data || !data.profile) return;
+
+                document.getElementById("headerLogin").classList.add("hidden");
+                document.getElementById("headerUser").classList.remove("hidden");
+                document.getElementById("userName").textContent = data.profile.email;
+                document.getElementById("mainContent").classList.add("hidden");
+
+                if (data.profile.role === "admin") {
+                    document.getElementById("adminDashboard").classList.remove("hidden");
+                } else {
+                    document.getElementById("customerDashboard").classList.remove("hidden");
+                    loadCustomerDashboard();
+                }
+            })
+            .catch(() => localStorage.removeItem("token"));
+        });
+    </script>
+
+    <footer>
+        <p style="margin-bottom: 12px;">© 2026 Reel Bridge – Saint John, New Brunswick, Canada</p>
+        <p>
+            <a href="/privacy">Privacy Policy</a>
+            <span style="color:#777;">|</span>
+            <a href="/terms">Terms of Service</a>
+        </p>
+        <p style="margin-top: 16px; opacity: 0.85; font-size: 13px;">
+            Automated social media management for small businesses & creators.
+        </p>
+    </footer>
+
 </body>
 </html>
